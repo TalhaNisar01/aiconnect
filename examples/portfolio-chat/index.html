@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  Portfolio page with an AI Connect chat, no build step.
+  One script tag defines <aiconnect-chat>; answers run on the visitor's own
+  AI account through AI Wallet. Replace data-site-key with your site key
+  (see the site-key section of the root README) before deploying.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Talha Nisar — Portfolio assistant</title>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+      data-site-key="tpk_REPLACE_WITH_YOUR_SITE_KEY"
+      defer
+    ></script>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; background: var(--aic-ground, #fff); color: var(--aic-ink, #111); }
+      main { display: grid; gap: 20px; max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
+      h1 { margin: 0; font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.02em; }
+      p { margin: 0; line-height: 1.5; }
+      aiconnect-chat { --aic-inline-height: 560px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Talha Nisar</h1>
+      <p>
+        Full-Stack Engineer (React, Node.js, TypeScript) and iOS Developer (SwiftUI).
+        Ask the assistant about my projects — it answers on your own AI account.
+      </p>
+      <aiconnect-chat
+        variant="inline"
+        heading="Ask about my work"
+        credit
+        system="You answer questions about Talha Nisar's portfolio. Projects: Sparkfolio, an AI portfolio builder (React, Node.js, MongoDB, 50+ users); IntelliSummary, an AI summarisation tool; EvoCartel, a MERN e-commerce app; Pet Care, a live SwiftUI iOS app. Only state facts given here; if unsure, say so and suggest contacting Talha on GitHub (TalhaNisar01). Answer in the visitor's language."
+        suggestions='["What has Talha built with React?", "Tell me about his iOS work", "Which project used AI?"]'
+      ></aiconnect-chat>
+      <noscript><p>Enable JavaScript to use the assistant, or see github.com/TalhaNisar01.</p></noscript>
+    </main>
+  </body>
+</html>
